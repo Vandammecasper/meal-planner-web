@@ -17,10 +17,11 @@ export function Layout() {
             <img
               className="layout__brand-mark"
               src="/logo.png"
-              alt=""
+              alt={`${APP_NAME} logo`}
               width={28}
               height={28}
             />
+
             <span className="layout__brand-name">{APP_NAME}</span>
           </NavLink>
           <nav className="layout__nav" aria-label="Site">

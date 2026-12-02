@@ -1,17 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
-  <rect x="14" y="18" width="36" height="32" rx="6" stroke="#9FE870" stroke-width="3.5"/>
-  <path d="M24 18V14M40 18V14" stroke="#9FE870" stroke-width="3.5" stroke-linecap="round"/>
-  <path
-    d="M22 40c2.5-8 7-12 10-12s7.5 4 10 12"
-    stroke="#9FE870"
-    stroke-width="3.5"
-    stroke-linecap="round"
-  />
-  <path
-    d="M30 24c0-2 1.2-4 2.8-5M34 24c1-2.5 3.5-4 5.5-4.5"
-    stroke="#9FE870"
-    stroke-width="3"
-    stroke-linecap="round"
-  />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" fill="none">
+  <rect width="144" height="144" fill="#163300"/>
+  <rect x="35" y="36.3871" width="74" height="72.7419" rx="10" fill="#9FE870"/>
+  <path d="M56.871 27.1452L56.871 42.1452" stroke="#9FE870" stroke-width="4" stroke-linecap="round"/>
+  <path d="M85.871 27.1452L85.871 42.1452" stroke="#9FE870" stroke-width="4" stroke-linecap="round"/>
+  <defs>
+    <clipPath id="cal">
+      <rect x="35" y="36.3871" width="74" height="72.7419" rx="10"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#cal)">
+    <ellipse cx="62.5" cy="76" rx="12" ry="20.5" transform="rotate(-28 62.5 76)" fill="#163300"/>
+    <ellipse cx="79.5" cy="74" rx="14.5" ry="23" transform="rotate(22 79.5 74)" fill="none" stroke="#9FE870" stroke-width="6.5"/>
+    <ellipse cx="79.5" cy="74" rx="14.5" ry="23" transform="rotate(22 79.5 74)" fill="#163300"/>
+  </g>
 </svg>

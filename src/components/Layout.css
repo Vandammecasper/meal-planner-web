@@ -40,8 +40,8 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  object-fit: contain;
-  background: #ffffff;
+  object-fit: cover;
+  background: #163300;
   display: block;
 }
 

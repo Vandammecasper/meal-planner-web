@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { APP_NAME } from '../theme';
 import './LegalPage.css';
 
 type LegalPageProps = {
@@ -12,7 +13,8 @@ export function LegalPage({ title, subtitle, updated, children }: LegalPageProps
   return (
     <article className="legal">
       <header className="legal__header">
-        <p className="legal__eyebrow">Plan my meal</p>
+        <p className="legal__eyebrow">{APP_NAME}</p>
+
         <h1 className="legal__title">{title}</h1>
         <p className="legal__subtitle">{subtitle}</p>
         {updated ? <p className="legal__updated">Last updated: {updated}</p> : null}

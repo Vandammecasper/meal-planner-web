@@ -1,6 +1,6 @@
-# Plan my meal — website
+# WeDine — website
 
-React site for **Plan my meal**: a product overview of the current app, plus privacy, support, and user agreement pages. Styling matches the mobile app (Sulu green `#9FE870`, Deep fir `#163300`, cream canvas `#FAF7F0`, Spline Sans).
+React site for **WeDine**: a product overview of the current app, plus privacy, support, and user agreement pages. Styling matches the mobile app (Sulu green `#9FE870`, Deep fir `#163300`, cream canvas `#FAF7F0`, Spline Sans).
 
 ## Pages
 

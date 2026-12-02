@@ -136,14 +136,15 @@ const legalCards = [
   {
     to: '/support',
     title: 'Support',
-    body: 'Get help, report a bug, or reach the Plan my meal team.',
+    body: `Get help, report a bug, or reach the ${APP_NAME} team.`,
   },
   {
     to: '/user-agreement',
     title: 'User Agreement',
-    body: 'The terms that apply when you use the Plan my meal app.',
+    body: `The terms that apply when you use the ${APP_NAME} app.`,
   },
 ] as const;
+
 
 function AudienceGlyph({ icon }: { icon: AudienceIcon }) {
   switch (icon) {
@@ -304,7 +305,8 @@ function androidRequestMailto(playStoreEmail: string) {
   const body = [
     'Hello,',
     '',
-    'I would like to join the Plan my meal Android closed test.',
+    `I would like to join the ${APP_NAME} Android closed test.`,
+
     '',
     `My Play Store email: ${playStoreEmail}`,
     '',

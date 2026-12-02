@@ -1,0 +1,20 @@
+<svg width="144" height="144" viewBox="0 0 144 144" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="144" height="144" fill="#163300"/>
+<!-- Filled Sulu calendar -->
+<rect x="35" y="36.3871" width="74" height="72.7419" rx="10" fill="#9FE870"/>
+<path d="M56.871 27.1452L56.871 42.1452" stroke="#9FE870" stroke-width="4" stroke-linecap="round"/>
+<path d="M85.871 27.1452L85.871 42.1452" stroke="#9FE870" stroke-width="4" stroke-linecap="round"/>
+<!-- Two leaf ovals clipped inside the calendar (heart only suggested by overlap) -->
+<defs>
+  <clipPath id="cal">
+    <rect x="35" y="36.3871" width="74" height="72.7419" rx="10"/>
+  </clipPath>
+</defs>
+<g clip-path="url(#cal)">
+  <!-- Left oval (smaller, behind) — optically centered in calendar -->
+  <ellipse cx="62.5" cy="76" rx="12" ry="20.5" transform="rotate(-28 62.5 76)" fill="#163300"/>
+  <!-- Right oval: thicker Sulu stroke for a wider gap between the leaves -->
+  <ellipse cx="79.5" cy="74" rx="14.5" ry="23" transform="rotate(22 79.5 74)" fill="none" stroke="#9FE870" stroke-width="6.5"/>
+  <ellipse cx="79.5" cy="74" rx="14.5" ry="23" transform="rotate(22 79.5 74)" fill="#163300"/>
+</g>
+</svg>
