@@ -513,6 +513,39 @@
   font-size: 0.9375rem;
 }
 
+.home__feature-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.home__feature-top .home__feature-icon {
+  margin-bottom: 0;
+}
+
+.home__feature--soon {
+  border-style: dashed;
+  border-color: rgba(22, 51, 0, 0.18);
+  background:
+    linear-gradient(180deg, rgba(244, 251, 232, 0.65), transparent 48%),
+    var(--color-surface);
+}
+
+.home__soon-badge {
+  flex-shrink: 0;
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(22, 51, 0, 0.14);
+  background: var(--color-surface-selected);
+  color: var(--color-tint);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .home__audience-grid {
   display: grid;
   gap: 16px;
