@@ -27,8 +27,8 @@ export function UserAgreement() {
           you provide), plan meals for your household by day or month, share planning with invited
           family members, share individual meals via link, track grocery needs, scan product
           barcodes while shopping, continue as a guest, choose Light or Dark appearance, and — on
-          supported devices — show plan summaries on the home screen. On Android you can also
-          export a week plan as a PDF. Features may change over time as we improve the App.
+          supported devices — show plan summaries on the home screen. Features may change over
+          time as we improve the App.
         </p>
         <p>
           Some {APP_NAME} Premium features — including AI meal import, Automatic theme, automatic
@@ -121,10 +121,10 @@ export function UserAgreement() {
       <Section title="Disclaimers">
         <p>
           The App is provided “as is” and “as available.” Meal plans, grocery lists, meal
-          suggestions, barcode lookups, PDF exports, and (when available) AI-imported drafts are
-          tools to help you organize cooking; they are not professional dietary, medical, or
-          allergen advice, and product matches or AI drafts may be incomplete or incorrect. You are
-          responsible for checking ingredients and suitability for your household.
+          suggestions, barcode lookups, and (when available) AI-imported drafts are tools to help
+          you organize cooking; they are not professional dietary, medical, or allergen advice, and
+          product matches or AI drafts may be incomplete or incorrect. You are responsible for
+          checking ingredients and suitability for your household.
         </p>
         <p>
           To the fullest extent permitted by law, we disclaim warranties of merchantability, fitness

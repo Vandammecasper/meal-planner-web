@@ -93,10 +93,6 @@ export function Support() {
           interactive groceries widget is coming soon and is not available for testers yet.
         </p>
         <p>
-          <strong>Print the plan</strong> — On Android, you can export the current week’s plan as a
-          PDF from the Plan tab.
-        </p>
-        <p>
           <strong>Guest sign-in</strong> — Choose Continue as a guest on the sign-in screen to try
           the app without an email account. Create a full account later if you want a lasting
           profile and recovery options.

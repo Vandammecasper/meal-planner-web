@@ -16,7 +16,6 @@ type FeatureIcon =
   | 'guest'
   | 'widgets'
   | 'theme'
-  | 'print'
   | 'ai'
   | 'auto'
   | 'grocery-widget';
@@ -94,11 +93,6 @@ const features: { icon: FeatureIcon; title: string; body: string }[] = [
     icon: 'theme',
     title: 'Light and dark',
     body: 'Pick Light or Dark in Settings so the app matches how you like to cook — day or night.',
-  },
-  {
-    icon: 'print',
-    title: 'Print the week (Android)',
-    body: 'On Android, export the current week’s plan as a PDF you can print or share.',
   },
 ];
 
@@ -324,13 +318,6 @@ function FeatureGlyph({ icon }: { icon: FeatureIcon }) {
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
           <path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6" />
-        </svg>
-      );
-    case 'print':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 9V4.5h10V9M7 17.5H5.5A2 2 0 0 1 3.5 15.5v-5A2 2 0 0 1 5.5 8.5h13a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H17" />
-          <rect x="7" y="14.5" width="10" height="5.5" rx="1" />
         </svg>
       );
     case 'ai':
