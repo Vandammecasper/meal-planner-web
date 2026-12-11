@@ -14,7 +14,8 @@ export function Privacy() {
           {APP_NAME} is a meal-planning application for households. It helps you build a meal
           library, plan breakfast, lunch, and dinner, share plans and recipes with family members,
           keep a grocery list in sync, and scan products while you shop. You can also continue as a
-          guest before creating a full account.
+          guest before creating a full account. Some Premium features described in the App are
+          coming soon and are not available to beta testers yet.
         </p>
         <p>
           If you have questions about this policy, contact us at{' '}
@@ -27,8 +28,8 @@ export function Privacy() {
         <ul>
           <li>
             <strong>Account information</strong> — email address and authentication details when
-            you sign in with email and password, Apple Sign-In, or (when available) Google. Guest
-            accounts are anonymous and are not tied to an email address.
+            you sign in with email and password or Apple Sign-In. Google Sign-In may be offered
+            when available. Guest accounts are anonymous and are not tied to an email address.
           </li>
           <li>
             <strong>Profile details</strong> — display name and username you choose so other
@@ -40,7 +41,8 @@ export function Privacy() {
             kitchens, and optional source notes or links), shared meal links you create, weekly
             meal plans (including private meals visible only to you in the App, and one-off titles
             such as takeout), grocery checklist state, extra grocery items you add, and related
-            settings (such as household size and which meal slots you plan).
+            settings (such as household size, which meal slots you plan, and whether you fully
+            share meal edits with your household).
           </li>
           <li>
             <strong>Feature requests</strong> — feedback you submit through the in-app feature
@@ -49,8 +51,16 @@ export function Privacy() {
           <li>
             <strong>Camera and barcodes</strong> — if you use barcode scanning, the App uses the
             camera on your device to read a product barcode. We do not store or upload photos from
-            the camera. The barcode number is used only to look up a product name and match it to
-            your grocery list.
+            the camera for scanning. The barcode number is used only to look up a product name and
+            match it to your grocery list.
+          </li>
+          <li>
+            <strong>Push notification tokens</strong> — if you allow notifications, a device push
+            token so we can deliver alerts such as family invites on that device.
+          </li>
+          <li>
+            <strong>Appearance preferences</strong> — Light or Dark theme choices stored for your
+            account or device so the App looks the way you set it.
           </li>
           <li>
             <strong>Usage analytics</strong> — product events that describe how the App is used
@@ -69,6 +79,37 @@ export function Privacy() {
         </ul>
       </Section>
 
+      <Section title="Coming soon (Premium)">
+        <p>
+          The following features are planned as {APP_NAME} Premium and are not available to
+          testers yet. When they ship, they may involve additional processing:
+        </p>
+        <ul>
+          <li>
+            <strong>AI meal import</strong> — recipe text, a recipe URL, or a photo you choose may
+            be sent to our import service and AI providers solely to draft a meal for you to
+            review and save. Import usage may be limited by credits on your account.
+          </li>
+          <li>
+            <strong>Automatic theme</strong> — with your permission, approximate device location
+            may be used to estimate sunrise and sunset so Light and Dark can follow the day.
+            Coordinates may be cached on the device. You can keep using fixed Light or Dark
+            without sharing location.
+          </li>
+          <li>
+            <strong>Interactive groceries widget and automatic widget appearance</strong> — widget
+            content and appearance preferences synced for the home screen, including Dark or
+            Automatic looks when unlocked.
+          </li>
+          <li>
+            <strong>Purchases</strong> — if you subscribe, purchase and entitlement status are
+            processed by the app store and our subscription provider (RevenueCat) so we can unlock
+            Premium for your account or household. We do not receive your full payment card
+            number.
+          </li>
+        </ul>
+      </Section>
+
       <Section title="How we use your information">
         <p>We use the information above to:</p>
         <ul>
@@ -77,8 +118,12 @@ export function Privacy() {
           <li>Match scanned products to your grocery list while you shop</li>
           <li>Let you share meal links and let recipients add those meals to their library</li>
           <li>Let family admins manage invites, roles, and shared planning settings</li>
+          <li>Send optional push notifications such as family invite alerts</li>
           <li>Understand how the App is used so we can fix problems and improve it</li>
           <li>Respond to support requests</li>
+          <li>
+            When Premium becomes available, provide those features and manage subscriptions
+          </li>
           <li>
             Comply with applicable law and enforce our{' '}
             <Link to="/user-agreement">User Agreement</Link>
@@ -104,6 +149,16 @@ export function Privacy() {
           data to Open Food Facts.
         </p>
         <p>
+          Push delivery uses Expo and the platform push services (Apple Push Notification service
+          or Firebase Cloud Messaging on Android).
+        </p>
+        <p>
+          When Premium AI import ships, recipe content you submit for import may be processed by
+          our Cloudflare Worker and AI model providers solely to produce a draft meal. When
+          Premium purchases ship, entitlement status is handled with RevenueCat and the Apple or
+          Google app stores.
+        </p>
+        <p>
           Some preferences, session state, and widget content may also be stored locally on your
           device (including in an on-device app group on iOS) so the App and widgets can work
           reliably between launches.
@@ -120,8 +175,9 @@ export function Privacy() {
         </p>
         <p>
           We do not sell your personal information. We may share data with service providers that
-          help us run the App (such as Firebase, PostHog, and Open Food Facts for barcode
-          lookups), when required by law, or to protect the rights and safety of users.
+          help us run the App (such as Firebase, PostHog, Open Food Facts for barcode lookups,
+          Expo/platform push services, and — when Premium ships — RevenueCat and AI import
+          providers), when required by law, or to protect the rights and safety of users.
         </p>
       </Section>
 
@@ -135,6 +191,14 @@ export function Privacy() {
           <li>
             You can decline camera permission. Barcode scanning will not work without it; the rest
             of the App remains available.
+          </li>
+          <li>
+            You can decline notification permission. You can still use the App without push
+            alerts.
+          </li>
+          <li>
+            You can choose Light or Dark appearance without enabling Automatic theme (coming
+            soon).
           </li>
           <li>
             You can delete your account from Account settings in the App. Deleting your account

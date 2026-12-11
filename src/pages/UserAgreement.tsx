@@ -23,11 +23,19 @@ export function UserAgreement() {
 
       <Section title="The service">
         <p>
-          {APP_NAME} provides tools to save meals (including bulk import from a file you provide),
-          plan meals for your household by day or month, share planning with invited family
-          members, share individual meals via link, track grocery needs, scan product barcodes
-          while shopping, continue as a guest, and — on supported devices — show plan summaries on
-          the home screen. Features may change over time as we improve the App.
+          {APP_NAME} provides tools to save meals (including bulk import from an Excel or CSV file
+          you provide), plan meals for your household by day or month, share planning with invited
+          family members, share individual meals via link, track grocery needs, scan product
+          barcodes while shopping, continue as a guest, choose Light or Dark appearance, and — on
+          supported devices — show plan summaries on the home screen. On Android you can also
+          export a week plan as a PDF. Features may change over time as we improve the App.
+        </p>
+        <p>
+          Some {APP_NAME} Premium features — including AI meal import, Automatic theme, automatic
+          widget appearance, and an interactive groceries widget — are coming soon and are not
+          available to beta testers yet. When Premium subscriptions become available, paid plans
+          may unlock those features for an individual account or a household, subject to the
+          store’s billing terms.
         </p>
       </Section>
 
@@ -57,7 +65,8 @@ export function UserAgreement() {
           certain household settings. Private plan entries are intended to be visible only to the
           person who planned them in the App, but they are stored with household data so they can
           sync across that person’s devices. Meal share links let recipients view that meal so they
-          can add it to their own library.
+          can add it to their own library. If you turn on full meal sharing, household members may
+          edit recipes you share under the rules shown in the App.
         </p>
         <p>
           You are responsible for the content you add (meal names, ingredients, notes, imported
@@ -73,10 +82,16 @@ export function UserAgreement() {
           database. Camera access is optional; refusing it only turns off scanning.
         </p>
         <p>
-          Home-screen widgets, where available, show meal names from your plan on the device. The
-          App also uses service providers described in our{' '}
+          Home-screen widgets, where available, show meal names from your plan on the device. Push
+          notifications, if you allow them, may alert you to events such as family invites. The App
+          also uses service providers described in our{' '}
           <Link to="/privacy">Privacy Policy</Link> (including cloud hosting and product
           analytics) to operate the service.
+        </p>
+        <p>
+          When Premium AI import becomes available, content you submit for import may be processed
+          by our import service and AI providers to draft a meal. When Automatic theme becomes
+          available, optional location access may be used only to estimate sunrise and sunset.
         </p>
       </Section>
 
@@ -87,6 +102,10 @@ export function UserAgreement() {
           <li>Impersonate someone else or misrepresent your affiliation</li>
           <li>Use the App for anything illegal</li>
           <li>Scrape, reverse engineer, or redistribute the App except as allowed by law</li>
+          <li>
+            Abuse import, sharing, or other tools in a way that overloads the service or harms
+            other users
+          </li>
         </ul>
       </Section>
 
@@ -102,15 +121,15 @@ export function UserAgreement() {
       <Section title="Disclaimers">
         <p>
           The App is provided “as is” and “as available.” Meal plans, grocery lists, meal
-          suggestions, and barcode lookups are tools to help you organize cooking; they are not
-          professional dietary, medical, or allergen advice, and product matches may be incomplete
-          or incorrect. You are responsible for checking ingredients and suitability for your
-          household.
+          suggestions, barcode lookups, PDF exports, and (when available) AI-imported drafts are
+          tools to help you organize cooking; they are not professional dietary, medical, or
+          allergen advice, and product matches or AI drafts may be incomplete or incorrect. You are
+          responsible for checking ingredients and suitability for your household.
         </p>
         <p>
           To the fullest extent permitted by law, we disclaim warranties of merchantability, fitness
           for a particular purpose, and non-infringement. We do not guarantee uninterrupted or
-          error-free operation.
+          error-free operation. Beta builds may change or remove features without notice.
         </p>
       </Section>
 
@@ -132,7 +151,8 @@ export function UserAgreement() {
         <p>
           You may stop using the App at any time and may delete your account in Account settings.
           We may stop providing the App or suspend access if needed for maintenance, legal, or
-          security reasons.
+          security reasons. If paid Premium subscriptions become available, you can manage or
+          cancel them through your Apple or Google account settings as described by the store.
         </p>
       </Section>
 

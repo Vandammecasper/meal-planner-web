@@ -45,19 +45,23 @@ export function Support() {
           <li>
             Manage your profile, password, and account deletion under <strong>Account</strong>
           </li>
+          <li>
+            Choose <strong>Light</strong> or <strong>Dark</strong> under Settings → Appearance
+          </li>
         </ul>
       </Section>
 
       <Section title="Common topics">
         <p>
           <strong>Signing in</strong> — Use email and password, Apple Sign-In (on supported
-          devices), or continue as a guest. If you forget a password for an email account, contact
-          support and we will help you recover access where possible.
+          devices), or continue as a guest. Google Sign-In is not offered in the current beta.
+          If you forget a password for an email account, contact support and we will help you
+          recover access where possible.
         </p>
         <p>
           <strong>Family invites</strong> — Admins invite members by username. Check Settings for
           pending invites, and make sure the other person has finished profile setup so they have a
-          username.
+          username. You can allow notifications so invite alerts reach your device.
         </p>
         <p>
           <strong>Shared meals and plans</strong> — Non-admin members may submit meals or plan
@@ -79,17 +83,29 @@ export function Support() {
           check the item off by hand.
         </p>
         <p>
-          <strong>Importing meals</strong> — Admins and solo households can import a CSV of meals
-          from the Meals tab. Use the in-app template if you are unsure of the columns.
+          <strong>Importing meals</strong> — Admins and solo households can import an Excel or CSV
+          file of meals from the Meals tab (+ → Excel). Use the in-app template if you are unsure
+          of the columns. Manual add is always available.
         </p>
         <p>
           <strong>Widgets</strong> — On iPhone, iPad, and Android you can add Today’s Plan or Plan
-          Overview to the home screen. If a widget looks stale, open the app so it can refresh.
+          Overview to the home screen. If a widget looks stale, open the app so it can refresh. An
+          interactive groceries widget is coming soon and is not available for testers yet.
+        </p>
+        <p>
+          <strong>Print the plan</strong> — On Android, you can export the current week’s plan as a
+          PDF from the Plan tab.
         </p>
         <p>
           <strong>Guest sign-in</strong> — Choose Continue as a guest on the sign-in screen to try
           the app without an email account. Create a full account later if you want a lasting
           profile and recovery options.
+        </p>
+        <p>
+          <strong>Coming soon / Premium</strong> — AI meal import, Automatic theme (sunrise /
+          sunset), automatic Dark appearance on widgets, and the interactive groceries widget are
+          not available to beta testers yet. If you see a Premium screen in the app, treat those
+          upgrades as unavailable for now.
         </p>
         <p>
           <strong>Deleting your account</strong> — Go to Account in the App and follow the delete

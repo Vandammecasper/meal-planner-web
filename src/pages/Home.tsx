@@ -14,7 +14,12 @@ type FeatureIcon =
   | 'share'
   | 'family'
   | 'guest'
-  | 'widgets';
+  | 'widgets'
+  | 'theme'
+  | 'print'
+  | 'ai'
+  | 'auto'
+  | 'grocery-widget';
 
 const problems: { icon: ProblemIcon; title: string; body: string }[] = [
   {
@@ -43,7 +48,7 @@ const features: { icon: FeatureIcon; title: string; body: string }[] = [
   {
     icon: 'plan',
     title: 'Plan by day or month',
-    body: 'Map breakfast, lunch, and dinner, swipe between weeks, and move meals when plans change. Empty slots get a meal suggestion from your library. Set servings per day, or hide meal slots you do not use.',
+    body: 'Map breakfast, lunch, and dinner, swipe between weeks, and move meals when plans change. Empty slots can suggest a meal from your library. Set servings per day, or hide meal slots you do not use.',
   },
   {
     icon: 'meals',
@@ -58,7 +63,7 @@ const features: { icon: FeatureIcon; title: string; body: string }[] = [
   {
     icon: 'import',
     title: 'Import meals in bulk',
-    body: 'Admins and solo households can import many recipes at once from a CSV file, including a downloadable template.',
+    body: 'Admins and solo households can import many recipes at once from an Excel or CSV file, including a downloadable template.',
   },
   {
     icon: 'groceries',
@@ -84,6 +89,39 @@ const features: { icon: FeatureIcon; title: string; body: string }[] = [
     icon: 'widgets',
     title: 'Home screen widgets',
     body: 'On iPhone, iPad, and Android, add Today’s Plan or Plan Overview to see the day’s meals and a month calendar without opening the app.',
+  },
+  {
+    icon: 'theme',
+    title: 'Light and dark',
+    body: 'Pick Light or Dark in Settings so the app matches how you like to cook — day or night.',
+  },
+  {
+    icon: 'print',
+    title: 'Print the week (Android)',
+    body: 'On Android, export the current week’s plan as a PDF you can print or share.',
+  },
+];
+
+const comingSoonFeatures: { icon: FeatureIcon; title: string; body: string }[] = [
+  {
+    icon: 'ai',
+    title: 'AI meal import',
+    body: 'Turn a recipe URL, pasted text, or a photo into a draft meal you can edit and save — without typing everything by hand.',
+  },
+  {
+    icon: 'auto',
+    title: 'Automatic theme',
+    body: 'Follow sunrise and sunset at your location so the app switches between light and dark with the day.',
+  },
+  {
+    icon: 'auto',
+    title: 'Automatic widget look',
+    body: 'Let Today’s Plan and Plan Overview follow Automatic or Dark appearance on the home screen.',
+  },
+  {
+    icon: 'grocery-widget',
+    title: 'Interactive groceries widget',
+    body: 'Check off shopping items from a home-screen groceries widget without opening the app.',
   },
 ];
 
@@ -281,6 +319,41 @@ function FeatureGlyph({ icon }: { icon: FeatureIcon }) {
           <rect x="13" y="13" width="7.5" height="7.5" rx="1.6" />
         </svg>
       );
+    case 'theme':
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6" />
+        </svg>
+      );
+    case 'print':
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 9V4.5h10V9M7 17.5H5.5A2 2 0 0 1 3.5 15.5v-5A2 2 0 0 1 5.5 8.5h13a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H17" />
+          <rect x="7" y="14.5" width="10" height="5.5" rx="1" />
+        </svg>
+      );
+    case 'ai':
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3.5 13.6 8.4 18.5 10 13.6 11.6 12 16.5 10.4 11.6 5.5 10 10.4 8.4 12 3.5Z" />
+          <path d="M18.5 14.5 19.2 16.8 21.5 17.5 19.2 18.2 18.5 20.5 17.8 18.2 15.5 17.5 17.8 16.8 18.5 14.5Z" />
+        </svg>
+      );
+    case 'auto':
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 4.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Z" />
+          <path d="M12 4.5v15A7.5 7.5 0 0 0 12 4.5Z" />
+        </svg>
+      );
+    case 'grocery-widget':
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="3.5" width="16" height="17" rx="3" />
+          <path d="M8 8.5h8M8 12.5h5.5M8.5 16.5 10.2 18l3.3-3.5" />
+        </svg>
+      );
   }
 }
 
@@ -342,7 +415,7 @@ function GetTheApp() {
     <div className="home__get-app" id="get-the-app">
       <p className="home__get-app-note">
         The app is in testing, so these are beta invites rather than App Store or Play Store
-        listings.
+        listings. Premium features listed as coming soon are not available to testers yet.
       </p>
       <div className="home__store">
         <a
@@ -485,8 +558,8 @@ export function Home() {
             How it helps
           </h2>
           <p className="home__section-lede">
-            Plan the week, keep a meal library, shop from a list that matches the plan, and share
-            recipes with the people you cook with.
+            What beta testers can use today: plan the week, keep a meal library, shop from a
+            matching list, and share recipes with the people you cook with.
           </p>
         </div>
         <ul className="home__feature-grid">
@@ -495,6 +568,32 @@ export function Home() {
               <span className="home__feature-icon">
                 <FeatureGlyph icon={feature.icon} />
               </span>
+              <h3 className="home__feature-title">{feature.title}</h3>
+              <p className="home__feature-body">{feature.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="home__coming-soon" aria-labelledby="coming-soon-heading">
+        <div className="home__section-head">
+          <h2 id="coming-soon-heading" className="home__section-title">
+            Coming soon
+          </h2>
+          <p className="home__section-lede">
+            These Premium features are built into the app roadmap but are not available for
+            testers yet.
+          </p>
+        </div>
+        <ul className="home__feature-grid">
+          {comingSoonFeatures.map((feature) => (
+            <li key={feature.title} className="home__feature home__feature--soon">
+              <div className="home__feature-top">
+                <span className="home__feature-icon">
+                  <FeatureGlyph icon={feature.icon} />
+                </span>
+                <span className="home__soon-badge">Coming soon</span>
+              </div>
               <h3 className="home__feature-title">{feature.title}</h3>
               <p className="home__feature-body">{feature.body}</p>
             </li>
