@@ -1,10 +1,11 @@
-import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { APP_NAME, SUPPORT_EMAIL, TESTFLIGHT_URL } from '../theme';
 import './Home.css';
 
+const PROBLEM_SLIDE_MS = 10000;
+
 type ProblemIcon = 'dinner' | 'time' | 'shop' | 'waste';
-type AudienceIcon = 'families' | 'health' | 'professionals' | 'students';
+type AudienceIcon = 'families' | 'professionals' | 'overview';
 type FeatureIcon =
   | 'plan'
   | 'meals'
@@ -12,7 +13,6 @@ type FeatureIcon =
   | 'groceries'
   | 'scan'
   | 'share'
-  | 'family'
   | 'guest'
   | 'widgets'
   | 'theme'
@@ -24,12 +24,12 @@ const problems: { icon: ProblemIcon; title: string; body: string }[] = [
   {
     icon: 'dinner',
     title: 'Tired of asking “what’s for dinner?”',
-    body: 'The question comes around every evening, and nobody has a good answer until it is already late.',
+    body: 'The question comes around every evening, and you still have no answer until it is already late.',
   },
   {
     icon: 'time',
     title: 'Spending too much time deciding what to cook',
-    body: 'You scroll recipes, debate options, and still default to whatever is fastest.',
+    body: 'You scroll recipes, second-guess options, and still default to whatever is fastest.',
   },
   {
     icon: 'shop',
@@ -47,12 +47,22 @@ const features: { icon: FeatureIcon; title: string; body: string }[] = [
   {
     icon: 'plan',
     title: 'Plan by day or month',
-    body: 'Map breakfast, lunch, and dinner, swipe between weeks, and move meals when plans change. Empty slots can suggest a meal from your library. Set servings per day, or hide meal slots you do not use.',
+    body: 'Map breakfast, lunch, and dinner once, swipe between weeks, and move meals when plans change. Empty slots can get a suggestion from your library.',
   },
   {
     icon: 'meals',
     title: 'Build a meal library',
-    body: 'Save recipes with ingredients, instructions, cook time, servings, categories, food types, and kitchens. Search and filter so you can find the right meal fast.',
+    body: 'Save recipes with ingredients, instructions, cook time, servings, categories, and food types. Search and filter so the right meal is easy to find.',
+  },
+  {
+    icon: 'groceries',
+    title: 'A list from your plan',
+    body: 'Ingredients from planned meals become one grocery list, scaled to how many you cook for. Check items off as you shop, and hide checked ones when you want a cleaner list.',
+  },
+  {
+    icon: 'scan',
+    title: 'Scan while you shop',
+    body: 'Use the camera to scan product barcodes. The app looks up the product and matches it to your grocery list so you can check it off on the spot.',
   },
   {
     icon: 'share',
@@ -62,27 +72,12 @@ const features: { icon: FeatureIcon; title: string; body: string }[] = [
   {
     icon: 'import',
     title: 'Import meals in bulk',
-    body: 'Admins and solo households can import many recipes at once from an Excel or CSV file, including a downloadable template.',
-  },
-  {
-    icon: 'groceries',
-    title: 'A list from your plan',
-    body: 'Ingredients from planned meals are combined and scaled to how many people you cook for. Group them together or by meal, add extras, check items off as you shop, and hide checked items when you want a cleaner list.',
-  },
-  {
-    icon: 'scan',
-    title: 'Scan while you shop',
-    body: 'Use the camera to scan product barcodes. The app looks up the product and matches it to your grocery list so you can check it off on the spot.',
-  },
-  {
-    icon: 'family',
-    title: 'Cook as a household',
-    body: 'Invite people by username to share one plan. Admins can review new meals and plan changes. Plan a private meal only you see, or a one-off like takeout without saving it to the library.',
+    body: 'Bring many recipes in at once from an Excel or CSV file, including a downloadable template, so your library fills up fast.',
   },
   {
     icon: 'guest',
     title: 'Try as a guest',
-    body: 'Continue as a guest to explore planning, your meal library, and groceries without creating an account first. Sign up later when you want a lasting profile.',
+    body: 'Explore planning, your meal library, and groceries without creating an account first. Sign up later when you want a lasting profile.',
   },
   {
     icon: 'widgets',
@@ -122,62 +117,38 @@ const comingSoonFeatures: { icon: FeatureIcon; title: string; body: string }[] =
 const weekSteps = [
   {
     step: '1',
-    title: 'Plan the week',
-    body: 'Put breakfast, lunch, and dinner on the calendar. Use a suggestion for an empty slot, keep a meal private, or add a one-off like takeout.',
+    title: 'Plan once',
+    body: 'Put breakfast, lunch, and dinner on the calendar for the week. Use a suggestion for an empty slot, or add a one-off like takeout.',
   },
   {
     step: '2',
     title: 'Shop the list',
-    body: 'Ingredients from the plan become a grocery list, scaled to how many you cook for. Scan products in the aisle, check them off, and hide checked items as you go.',
+    body: 'Ingredients from the plan become a grocery list. Scan products in the aisle, check them off, and hide checked items as you go.',
   },
   {
     step: '3',
-    title: 'Share and stay aligned',
-    body: 'Share recipes via link, cook from one household plan, and glance at today’s meals on a home-screen widget.',
+    title: 'Enjoy all week',
+    body: 'Open the day, cook what you planned, and glance at today’s meals on a home-screen widget — without deciding from scratch every night.',
   },
 ] as const;
 
 const audiences: { icon: AudienceIcon; title: string; body: string }[] = [
   {
     icon: 'families',
-    title: 'Families',
-    body: 'Share one household plan, invite people by username, and keep everyone clear on what’s for dinner.',
-  },
-  {
-    icon: 'health',
-    title: 'Health-conscious cooks',
-    body: 'Save meals with categories and food types, then plan breakfast, lunch, and dinner around how you actually like to eat.',
+    title: 'Young families',
+    body: 'Keep the week’s meals decided so evenings stay calmer — less debating, more cooking.',
   },
   {
     icon: 'professionals',
-    title: 'Busy professionals',
-    body: 'Decide the week once, shop from a list that matches it, and skip the nightly scramble.',
+    title: 'Busy working people',
+    body: 'Plan once around a full schedule, shop from a matching list, and skip the nightly scramble.',
   },
   {
-    icon: 'students',
-    title: 'Students',
-    body: 'Plan a simple week, shop from one list, and skip last-minute shops that empty the budget. Try the app as a guest first.',
+    icon: 'overview',
+    title: 'Anyone who likes an overview',
+    body: 'See the week at a glance, keep a meal library you can reuse, and always know what comes next.',
   },
 ];
-const legalCards = [
-  {
-    to: '/privacy',
-    title: 'Privacy Policy',
-    body: 'How we collect, use, and protect your account, household, and meal data.',
-  },
-  {
-    to: '/support',
-    title: 'Support',
-    body: `Get help, report a bug, or reach the ${APP_NAME} team.`,
-  },
-  {
-    to: '/user-agreement',
-    title: 'User Agreement',
-    body: `The terms that apply when you use the ${APP_NAME} app.`,
-  },
-] as const;
-
-
 function AudienceGlyph({ icon }: { icon: AudienceIcon }) {
   switch (icon) {
     case 'families':
@@ -188,12 +159,6 @@ function AudienceGlyph({ icon }: { icon: AudienceIcon }) {
           <path d="M4.5 18.5c.6-3 2.6-4.7 4.5-4.7s3.9 1.7 4.5 4.7M13.2 13.9c1.7-.2 3.6 1.2 4.3 4.1" />
         </svg>
       );
-    case 'health':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 19.5S4.5 14.2 4.5 9.9A3.7 3.7 0 0 1 12 7.6 3.7 3.7 0 0 1 19.5 9.9C19.5 14.2 12 19.5 12 19.5Z" />
-        </svg>
-      );
     case 'professionals':
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -201,14 +166,108 @@ function AudienceGlyph({ icon }: { icon: AudienceIcon }) {
           <path d="M9 8V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V8M4 13h16" />
         </svg>
       );
-    case 'students':
+    case 'overview':
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4.5 6.8C6.6 5.7 8.8 5.7 12 7.2c3.2-1.5 5.4-1.5 7.5-.4v10.6c-2.1-1.1-4.3-1.1-7.5.4-3.2-1.5-5.4-1.5-7.5-.4V6.8Z" />
-          <path d="M12 7.2v10.6" />
+          <rect x="3.5" y="5" width="17" height="15" rx="3" />
+          <path d="M8 3.5v3M16 3.5v3M3.5 9.5h17" />
         </svg>
       );
   }
+}
+
+function ProblemsSlider() {
+  const [index, setIndex] = useState(0);
+  const [inView, setInView] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  const goTo = (nextIndex: number) => {
+    const total = problems.length;
+    setIndex(((nextIndex % total) + total) % total);
+  };
+
+  const goPrev = () => goTo(index - 1);
+  const goNext = () => goTo(index + 1);
+
+  useEffect(() => {
+    const node = rootRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(Boolean(entry?.isIntersecting));
+      },
+      { threshold: 0.45 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % problems.length);
+    }, PROBLEM_SLIDE_MS);
+
+    return () => window.clearInterval(timer);
+  }, [inView, index]);
+
+  const problem = problems[index];
+
+  return (
+    <div
+      ref={rootRef}
+      className="home__problem-slider"
+      onKeyDown={(event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          goPrev();
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          goNext();
+        }
+      }}
+    >
+      <div className="home__problem-frame">
+        <p className="home__problem-prompt">Are you…</p>
+        <div className="home__problem-tabs" role="tablist" aria-label="Pain points">
+          {problems.map((item, itemIndex) => (
+            <button
+              key={item.title}
+              type="button"
+              role="tab"
+              className={`home__problem-tab${itemIndex === index ? ' home__problem-tab--active' : ''}`}
+              aria-selected={itemIndex === index}
+              aria-label={item.title}
+              onClick={() => goTo(itemIndex)}
+            >
+              <ProblemGlyph icon={item.icon} />
+            </button>
+          ))}
+        </div>
+        <div className="home__problem-viewport" aria-live="polite" aria-atomic="true">
+          {problems.map((item, itemIndex) => (
+            <article
+              key={item.title}
+              className={`home__problem${itemIndex === index ? ' home__problem--active' : ''}`}
+              aria-hidden={itemIndex !== index}
+            >
+              <p className="home__problem-title">{item.title}</p>
+              <p className="home__problem-body">{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+      <p className="home__problem-sr-only">
+        Showing {index + 1} of {problems.length}: {problem.title}
+      </p>
+    </div>
+  );
 }
 
 function ProblemGlyph({ icon }: { icon: ProblemIcon }) {
@@ -286,14 +345,6 @@ function FeatureGlyph({ icon }: { icon: FeatureIcon }) {
           <circle cx="6" cy="12" r="2.2" />
           <circle cx="18" cy="18.5" r="2.2" />
           <path d="M8.1 10.9 15.9 6.6M8.1 13.1 15.9 17.4" />
-        </svg>
-      );
-    case 'family':
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="9" cy="8" r="2.4" />
-          <circle cx="16" cy="9" r="2" />
-          <path d="M4.5 18.5c.6-3 2.6-4.7 4.5-4.7s3.9 1.7 4.5 4.7M13.2 13.9c1.7-.2 3.6 1.2 4.3 4.1" />
         </svg>
       );
     case 'guest':
@@ -497,56 +548,27 @@ export function Home() {
   return (
     <div className="home">
       <section className="home__hero">
-        <p className="home__eyebrow">Household meal planning</p>
-        <h1 className="home__title">{APP_NAME}</h1>
-        <p className="home__lede">
-          Plan the week, keep a shared meal library, shop from a list that matches your plan, and
-          cook together with the people you cook for — or try it first as a guest.
-        </p>
+        <div className="home__hero-copy">
+          <h1 className="home__title">{APP_NAME}</h1>
+          <p className="home__tagline">Plan once. Enjoy all week.</p>
+          <p className="home__lede">
+            The app for planning your meals — so you always know what to cook next.
+          </p>
+        </div>
         <GetTheApp />
       </section>
 
-      <section className="home__problems" aria-labelledby="problems-heading">
-        <div className="home__section-head">
-          <h2 id="problems-heading" className="home__section-title">
-            Sound familiar?
-          </h2>
-          <p className="home__section-lede">
-            Dinner planning tends to fall apart in the same few places — and the cost is time,
-            stress, and food that never gets eaten.
-          </p>
-        </div>
-        <ul className="home__problem-grid">
-          {problems.map((problem) => (
-            <li key={problem.title} className="home__problem">
-              <span className="home__problem-icon">
-                <ProblemGlyph icon={problem.icon} />
-              </span>
-              <h3 className="home__problem-title">{problem.title}</h3>
-              <p className="home__problem-body">{problem.body}</p>
-            </li>
-          ))}
-        </ul>
-        <div className="home__bridge">
-          <p className="home__bridge-title">That’s the loop. Here’s the way out.</p>
-          <p className="home__bridge-body">
-            {APP_NAME} turns those daily questions into a plan you can shop and cook from — with
-            everyone in the household on the same page.
-          </p>
-          <a className="home__cta-button" href="#get-the-app">
-            Get out now
-          </a>
-        </div>
+      <section className="home__problems" aria-label="Common meal planning frustrations">
+        <ProblemsSlider />
       </section>
 
-      <section className="home__features" aria-labelledby="features-heading">
-        <div className="home__section-head">
-          <h2 id="features-heading" className="home__section-title">
-            How it helps
+      <section className="home__solution" aria-labelledby="solution-heading">
+        <div className="home__solution-head">
+          <h2 id="solution-heading" className="home__section-title">
+            We made a Solution
           </h2>
-          <p className="home__section-lede">
-            What beta testers can use today: plan the week, keep a meal library, shop from a
-            matching list, and share recipes with the people you cook with.
+          <p className="home__bridge-body">
+            {APP_NAME} turns those daily decisions into one plan you can shop and cook from.
           </p>
         </div>
         <ul className="home__feature-grid">
@@ -557,6 +579,52 @@ export function Home() {
               </span>
               <h3 className="home__feature-title">{feature.title}</h3>
               <p className="home__feature-body">{feature.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="home__week" aria-labelledby="week-heading">
+        <div className="home__section-head">
+          <h2 id="week-heading" className="home__section-title">
+            How it works
+          </h2>
+          <p className="home__section-lede">
+            Plan once, shop from the list, then enjoy the week without the nightly scramble.
+          </p>
+        </div>
+        <ol className="home__steps">
+          {weekSteps.map((item) => (
+            <li key={item.step} className="home__step">
+              <div className="home__step-heading">
+                <span className="home__step-num" aria-hidden="true">
+                  {item.step}
+                </span>
+                <h3 className="home__step-title">{item.title}</h3>
+              </div>
+              <p className="home__step-body">{item.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="home__audience" aria-labelledby="audience-heading">
+        <div className="home__section-head">
+          <h2 id="audience-heading" className="home__section-title">
+            Helpful for
+          </h2>
+          <p className="home__section-lede">
+            Whether you cook for a young family, a packed workweek, or just love a clear overview.
+          </p>
+        </div>
+        <ul className="home__audience-grid">
+          {audiences.map((audience) => (
+            <li key={audience.title} className="home__audience-card">
+              <span className="home__audience-icon">
+                <AudienceGlyph icon={audience.icon} />
+              </span>
+              <h3 className="home__audience-title">{audience.title}</h3>
+              <p className="home__audience-body">{audience.body}</p>
             </li>
           ))}
         </ul>
@@ -588,52 +656,6 @@ export function Home() {
         </ul>
       </section>
 
-      <section className="home__audience" aria-labelledby="audience-heading">
-        <div className="home__section-head">
-          <h2 id="audience-heading" className="home__section-title">
-            Who it’s for
-          </h2>
-          <p className="home__section-lede">
-            Built for anyone who is done guessing at dinner — whether you cook for a household, eat
-            with a plan, or just need the week decided before the day gets away from you.
-          </p>
-        </div>
-        <ul className="home__audience-grid">
-          {audiences.map((audience) => (
-            <li key={audience.title} className="home__audience-card">
-              <span className="home__audience-icon">
-                <AudienceGlyph icon={audience.icon} />
-              </span>
-              <h3 className="home__audience-title">{audience.title}</h3>
-              <p className="home__audience-body">{audience.body}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="home__week" aria-labelledby="week-heading">
-        <div className="home__section-head">
-          <h2 id="week-heading" className="home__section-title">
-            How a week works
-          </h2>
-          <p className="home__section-lede">
-            Planning, shopping, and cooking stay on one loop, so the list matches the plan and
-            everyone stays on the same page.
-          </p>
-        </div>
-        <ol className="home__steps">
-          {weekSteps.map((item) => (
-            <li key={item.step} className="home__step">
-              <span className="home__step-num" aria-hidden="true">
-                {item.step}
-              </span>
-              <h3 className="home__step-title">{item.title}</h3>
-              <p className="home__step-body">{item.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
       <section className="home__cta" aria-labelledby="cta-heading">
         <h2 id="cta-heading" className="home__cta-title">
           Try the beta
@@ -645,26 +667,6 @@ export function Home() {
         <a className="home__cta-button" href="#get-the-app">
           Get the app
         </a>
-      </section>
-
-      <section className="home__legal" aria-labelledby="legal-heading">
-        <div className="home__section-head">
-          <h2 id="legal-heading" className="home__section-title">
-            Legal & support
-          </h2>
-          <p className="home__section-lede">
-            Privacy, help, and the rules of use for {APP_NAME}.
-          </p>
-        </div>
-        <div className="home__cards">
-          {legalCards.map((card) => (
-            <Link key={card.to} to={card.to} className="home__card">
-              <h3 className="home__card-title">{card.title}</h3>
-              <p className="home__card-body">{card.body}</p>
-              <span className="home__card-cta">Read more</span>
-            </Link>
-          ))}
-        </div>
       </section>
     </div>
   );

@@ -1,17 +1,18 @@
 .legal__header {
-  margin-bottom: 32px;
+  margin-bottom: var(--space-5);
   padding: 28px 24px;
-  background: var(--color-surface);
-  border-radius: var(--radius);
-  border: 1px solid rgba(159, 232, 112, 0.55);
-  box-shadow: 0 1px 0 rgba(22, 51, 0, 0.04);
+  background: var(--brand-deep-fir);
+  border-radius: 20px;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-float);
+  color: var(--color-on-deep-fir);
 }
 
 .legal__eyebrow {
   margin: 0 0 8px;
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--color-text-secondary);
+  color: var(--brand-sulu);
   letter-spacing: 0.02em;
 }
 
@@ -21,21 +22,23 @@
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.03em;
+  color: var(--color-on-deep-fir);
 }
 
 .legal__subtitle {
   margin: 0;
-  color: var(--color-text-secondary);
+  color: var(--color-on-deep-fir-muted);
   max-width: 42rem;
+  font-weight: 400;
 }
 
 .legal__updated {
   margin: 16px 0 0;
   display: inline-block;
   padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--color-surface-selected);
-  color: var(--color-tint);
+  border-radius: var(--radius-pill);
+  background: rgba(159, 232, 112, 0.18);
+  color: var(--brand-sulu);
   font-size: 0.8125rem;
   font-weight: 600;
 }
@@ -47,9 +50,11 @@
 }
 
 .legal__section {
-  padding: 24px;
+  padding: var(--space-4);
   background: var(--color-surface);
   border-radius: var(--radius);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 1px 0 rgba(22, 51, 0, 0.03);
 }
 
 .legal__section-title {
@@ -66,6 +71,7 @@
 .legal__section-body p {
   margin: 0 0 12px;
   color: var(--color-text-secondary);
+  font-weight: 400;
 }
 
 .legal__section-body p:last-child {
@@ -76,10 +82,12 @@
   margin: 0 0 12px;
   padding-left: 1.25rem;
   color: var(--color-text-secondary);
+  font-weight: 400;
 }
 
 .legal__section-body li {
   margin-bottom: 6px;
+  font-weight: 400;
 }
 
 .legal__section-body li:last-child {

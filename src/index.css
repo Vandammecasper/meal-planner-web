@@ -1,4 +1,9 @@
 :root {
+  /* Brand — Sulu + Deep fir (WeDine app) */
+  --brand-sulu: #9fe870;
+  --brand-deep-fir: #163300;
+
+  /* Light theme — Themes.light */
   --color-text: #163300;
   --color-background: #faf7f0;
   --color-surface: #ffffff;
@@ -6,11 +11,38 @@
   --color-text-secondary: #6e6a63;
   --color-primary: #9fe870;
   --color-tint: #163300;
+  --color-tint-text: #163300;
   --color-border: #9fe870;
   --color-danger: #e5484d;
-  --font-display: 'Spline Sans', Inter, ui-sans-serif, system-ui, sans-serif;
+  --color-tab-bar: #163300;
+  --color-tab-bar-inactive: #9bb892;
+  --color-on-deep-fir: #eaf6de;
+  --color-on-deep-fir-muted: #b0c4a2;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 64px;
+
+  /* Radii — app CTAs use 16; chips/nav use pill */
+  --radius-sm: 8px;
+  --radius-md: 12px;
   --radius: 16px;
+  --radius-pill: 999px;
+
+  --shadow-float: 0 6px 14px rgba(0, 0, 0, 0.12);
+  --shadow-float-strong: 0 10px 24px rgba(22, 51, 0, 0.18);
+
+  /* Same stack as meal-planner/src/global.css (--font-display) */
+  --font-display:
+    'Spline Sans', Inter, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --max-width: 920px;
+  --hairline: rgba(22, 51, 0, 0.1);
+  --edge-sulu: rgba(159, 232, 112, 0.45);
 }
 
 *,
@@ -27,14 +59,15 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: 16px;
   line-height: 1.5;
   color: var(--color-text);
-  background: var(--color-background);
+  background-color: var(--color-background);
+  /* Soft brand wash — same canvas as the app, with a light Sulu glow */
   background-image:
-    radial-gradient(ellipse 80% 50% at 0% 0%, rgba(159, 232, 112, 0.22), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(22, 51, 0, 0.06), transparent 50%);
+    radial-gradient(ellipse 70% 45% at 0% -10%, rgba(159, 232, 112, 0.2), transparent 55%),
+    radial-gradient(ellipse 50% 35% at 100% 0%, rgba(22, 51, 0, 0.05), transparent 50%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -59,4 +92,95 @@ button,
 input,
 textarea {
   font: inherit;
+}
+
+/* Shared controls — match app primaryButton / outlineButton / premium invert */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-tint-text);
+  border-color: rgba(22, 51, 0, 0.06);
+  box-shadow: 0 1px 0 rgba(22, 51, 0, 0.04);
+}
+
+.btn--primary:hover {
+  color: var(--color-tint-text);
+  background: #8fd95f;
+}
+
+.btn--invert {
+  background: var(--brand-deep-fir);
+  color: var(--color-on-deep-fir);
+  border-color: var(--brand-deep-fir);
+}
+
+.btn--invert:hover {
+  color: var(--color-on-deep-fir);
+  background: #1f4500;
+}
+
+.btn--outline {
+  background: var(--color-surface);
+  color: var(--color-tint);
+  border-color: var(--hairline);
+}
+
+.btn--outline:hover {
+  color: var(--color-tint);
+  background: var(--color-surface-selected);
+  border-color: var(--color-border);
+}
+
+.btn--pill {
+  border-radius: var(--radius-pill);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+
+  .rise-in {
+    animation: none !important;
+  }
 }

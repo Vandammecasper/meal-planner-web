@@ -24,6 +24,7 @@
   color: var(--color-text-secondary);
   font-size: 1.0625rem;
   line-height: 1.5;
+  font-weight: 400;
 }
 
 .shared-meal__actions {
@@ -33,21 +34,26 @@
   gap: 12px;
 }
 
+/* Match app primaryButton: Sulu fill, Deep fir label, 16px radius */
 .shared-meal__primary {
   appearance: none;
-  border: 0;
-  border-radius: 999px;
-  min-height: 48px;
+  border: 1px solid rgba(22, 51, 0, 0.08);
+  border-radius: var(--radius);
+  min-height: 52px;
   padding: 0 22px;
   background: var(--color-primary);
-  color: var(--color-text);
+  color: var(--color-tint-text);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
 }
 
 .shared-meal__primary:hover {
-  filter: brightness(0.97);
+  background: #8fd95f;
+  transform: translateY(-1px);
 }
 
 .shared-meal__secondary {
@@ -55,4 +61,10 @@
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shared-meal__primary:hover {
+    transform: none;
+  }
 }

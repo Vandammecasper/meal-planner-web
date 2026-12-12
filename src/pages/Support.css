@@ -15,30 +15,41 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 12px 20px;
+  min-height: 52px;
+  padding: 12px 22px;
   border-radius: var(--radius);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--hairline);
   background: var(--color-surface);
   color: var(--color-text);
   font-weight: 700;
   text-decoration: none;
   transition:
     background 0.15s ease,
+    border-color 0.15s ease,
     transform 0.15s ease;
 }
 
 .support__button:hover {
   color: var(--color-text);
   background: var(--color-surface-selected);
+  border-color: var(--color-border);
   transform: translateY(-1px);
 }
 
 .support__button--primary {
   background: var(--color-primary);
   border-color: rgba(22, 51, 0, 0.08);
+  color: var(--color-tint-text);
+  box-shadow: 0 1px 0 rgba(22, 51, 0, 0.04);
 }
 
 .support__button--primary:hover {
+  color: var(--color-tint-text);
   background: #8fd95f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .support__button:hover {
+    transform: none;
+  }
 }

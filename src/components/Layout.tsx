@@ -2,11 +2,15 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { APP_NAME } from '../theme';
 import './Layout.css';
 
-const navItems = [
-  { to: '/privacy', label: 'Privacy' },
-  { to: '/support', label: 'Support' },
-  { to: '/user-agreement', label: 'User Agreement' },
-] as const;
+function SupportIcon() {
+  return (
+    <svg className="layout__nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.45-1.2.9-1.2 1.7" />
+      <path d="M12 16.8h.01" />
+    </svg>
+  );
+}
 
 export function Layout() {
   return (
@@ -18,24 +22,23 @@ export function Layout() {
               className="layout__brand-mark"
               src="/logo.png"
               alt={`${APP_NAME} logo`}
-              width={28}
-              height={28}
+              width={40}
+              height={40}
             />
 
             <span className="layout__brand-name">{APP_NAME}</span>
           </NavLink>
           <nav className="layout__nav" aria-label="Site">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  `layout__nav-link${isActive ? ' layout__nav-link--active' : ''}`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            <NavLink
+              to="/support"
+              aria-label="Support"
+              title="Support"
+              className={({ isActive }) =>
+                `layout__nav-link layout__nav-link--icon${isActive ? ' layout__nav-link--active' : ''}`
+              }
+            >
+              <SupportIcon />
+            </NavLink>
           </nav>
         </div>
       </header>
@@ -48,7 +51,7 @@ export function Layout() {
         <div className="layout__footer-inner">
           <p className="layout__footer-brand">{APP_NAME}</p>
           <p className="layout__footer-meta">
-            Plan, shop, and cook together · © {new Date().getFullYear()}
+            Plan once. Enjoy all week. · © {new Date().getFullYear()}
           </p>
           <nav className="layout__footer-links" aria-label="Footer">
             <a href="/#get-the-app">Get the app</a>
