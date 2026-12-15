@@ -76,11 +76,6 @@ const features: { icon: FeatureIcon; title: string; body: string }[] = [
     body: 'Bring many recipes in at once from an Excel or CSV file, including a downloadable template, so your library fills up fast.',
   },
   {
-    icon: 'ai',
-    title: 'AI meal import',
-    body: 'Turn a recipe URL, pasted text, or a photo into a draft meal you can edit and save — without typing everything by hand.',
-  },
-  {
     icon: 'families',
     title: 'Join multiple families',
     body: 'Belong to more than one household at once. Switch between families to plan, shop, and cook with each group separately.',
@@ -96,14 +91,17 @@ const features: { icon: FeatureIcon; title: string; body: string }[] = [
     body: 'On iPhone, iPad, and Android, add Today’s Plan or Plan Overview to see the day’s meals and a month calendar without opening the app.',
   },
   {
-    icon: 'grocery-widget',
-    title: 'Interactive groceries widget',
-    body: 'Check off shopping items from a home-screen groceries widget without opening the app.',
-  },
-  {
     icon: 'theme',
     title: 'Light and dark',
     body: 'Pick Light or Dark in Settings so the app matches how you like to cook — day or night.',
+  },
+];
+
+const premiumFeatures: { icon: FeatureIcon; title: string; body: string }[] = [
+  {
+    icon: 'ai',
+    title: 'AI meal import',
+    body: 'Turn a recipe URL, pasted text, or a photo into a draft meal you can edit and save — without typing everything by hand.',
   },
   {
     icon: 'auto',
@@ -114,6 +112,11 @@ const features: { icon: FeatureIcon; title: string; body: string }[] = [
     icon: 'auto',
     title: 'Automatic widget look',
     body: 'Let Today’s Plan and Plan Overview follow Automatic or Dark appearance on the home screen.',
+  },
+  {
+    icon: 'grocery-widget',
+    title: 'Interactive groceries widget',
+    body: 'Check off shopping items from a home-screen groceries widget without opening the app.',
   },
 ];
 
@@ -636,6 +639,32 @@ export function Home() {
               </span>
               <h3 className="home__audience-title">{audience.title}</h3>
               <p className="home__audience-body">{audience.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="home__premium" aria-labelledby="premium-heading">
+        <div className="home__section-head">
+          <h2 id="premium-heading" className="home__section-title">
+            Premium
+          </h2>
+          <p className="home__section-lede">
+            Extra tools for importing meals faster, matching the day with Automatic theme, and
+            checking groceries from the home screen.
+          </p>
+        </div>
+        <ul className="home__feature-grid">
+          {premiumFeatures.map((feature) => (
+            <li key={feature.title} className="home__feature home__feature--premium">
+              <div className="home__feature-top">
+                <span className="home__feature-icon">
+                  <FeatureGlyph icon={feature.icon} />
+                </span>
+                <span className="home__premium-badge">Premium</span>
+              </div>
+              <h3 className="home__feature-title">{feature.title}</h3>
+              <p className="home__feature-body">{feature.body}</p>
             </li>
           ))}
         </ul>
