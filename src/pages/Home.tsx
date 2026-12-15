@@ -598,6 +598,32 @@ export function Home() {
         </ul>
       </section>
 
+      <section className="home__premium" aria-labelledby="premium-heading">
+        <div className="home__section-head">
+          <h2 id="premium-heading" className="home__section-title">
+            Premium
+          </h2>
+          <p className="home__section-lede">
+            Extra tools for importing meals faster, matching the day with Automatic theme, and
+            checking groceries from the home screen.
+          </p>
+        </div>
+        <ul className="home__feature-grid">
+          {premiumFeatures.map((feature) => (
+            <li key={feature.title} className="home__feature home__feature--premium">
+              <div className="home__feature-top">
+                <span className="home__feature-icon">
+                  <FeatureGlyph icon={feature.icon} />
+                </span>
+                <span className="home__premium-badge">Premium</span>
+              </div>
+              <h3 className="home__feature-title">{feature.title}</h3>
+              <p className="home__feature-body">{feature.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="home__week" aria-labelledby="week-heading">
         <div className="home__section-head">
           <h2 id="week-heading" className="home__section-title">
@@ -639,32 +665,6 @@ export function Home() {
               </span>
               <h3 className="home__audience-title">{audience.title}</h3>
               <p className="home__audience-body">{audience.body}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="home__premium" aria-labelledby="premium-heading">
-        <div className="home__section-head">
-          <h2 id="premium-heading" className="home__section-title">
-            Premium
-          </h2>
-          <p className="home__section-lede">
-            Extra tools for importing meals faster, matching the day with Automatic theme, and
-            checking groceries from the home screen.
-          </p>
-        </div>
-        <ul className="home__feature-grid">
-          {premiumFeatures.map((feature) => (
-            <li key={feature.title} className="home__feature home__feature--premium">
-              <div className="home__feature-top">
-                <span className="home__feature-icon">
-                  <FeatureGlyph icon={feature.icon} />
-                </span>
-                <span className="home__premium-badge">Premium</span>
-              </div>
-              <h3 className="home__feature-title">{feature.title}</h3>
-              <p className="home__feature-body">{feature.body}</p>
             </li>
           ))}
         </ul>
