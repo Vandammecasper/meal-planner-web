@@ -33,9 +33,9 @@ export function UserAgreement() {
           improve the App.
         </p>
         <p>
-          {APP_NAME} Premium features — including AI meal import, Automatic theme, automatic
-          widget appearance, and an interactive groceries widget — may be unlocked through a paid
-          plan for an individual account or a household, subject to the store’s billing terms.
+          {APP_NAME} Premium features — including AI meal import, Automatic theme, widget
+          customisation, and an interactive groceries widget — may be unlocked through a paid plan
+          for an individual account or a household, subject to the store’s billing terms.
         </p>
       </Section>
 

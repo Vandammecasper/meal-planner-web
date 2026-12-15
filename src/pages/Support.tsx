@@ -93,8 +93,9 @@ export function Support() {
         <p>
           <strong>Widgets</strong> — On iPhone, iPad, and Android you can add Today’s Plan, Plan
           Overview, or an interactive groceries widget to the home screen. Check off shopping items
-          from the groceries widget without opening the app. Widgets can follow Automatic or Dark
-          appearance. If a widget looks stale, open the app so it can refresh.
+          from the groceries widget without opening the app. With Premium widget customisation, set
+          widgets to Dark or Automatic appearance. If a widget looks stale, open the app so it can
+          refresh.
         </p>
         <p>
           <strong>Guest sign-in</strong> — Choose Continue as a guest on the sign-in screen to try
@@ -102,9 +103,10 @@ export function Support() {
           profile and recovery options.
         </p>
         <p>
-          <strong>Premium</strong> — AI meal import, Automatic theme (sunrise / sunset), automatic
-          widget appearance, and the interactive groceries widget are available as Premium features
-          in the App. Manage or cancel a subscription through your Apple or Google account settings.
+          <strong>Premium</strong> — AI meal import, Automatic theme (sunrise / sunset), widget
+          customisation (Dark or Automatic on widgets), and the interactive groceries widget are
+          available as Premium features in the App. Manage or cancel a subscription through your
+          Apple or Google account settings.
         </p>
         <p>
           <strong>Deleting your account</strong> — Go to Account in the App and follow the delete
