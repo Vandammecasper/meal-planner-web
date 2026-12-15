@@ -15,8 +15,8 @@ export function Privacy() {
           library, plan breakfast, lunch, and dinner, share plans and recipes with family members,
           keep a grocery list in sync, and scan products while you shop. You can belong to more than
           one household and switch between them. You can also continue as a guest before creating a
-          full account. Premium features such as AI meal import, Automatic theme, automatic widget
-          appearance, and an interactive groceries widget are available in the App.
+          full account. Premium features such as AI meal import, Automatic theme, widget
+          customisation, and an interactive groceries widget are available in the App.
         </p>
         <p>
           If you have questions about this policy, contact us at{' '}
