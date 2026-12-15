@@ -13,9 +13,10 @@ export function Privacy() {
         <p>
           {APP_NAME} is a meal-planning application for households. It helps you build a meal
           library, plan breakfast, lunch, and dinner, share plans and recipes with family members,
-          keep a grocery list in sync, and scan products while you shop. You can also continue as a
-          guest before creating a full account. Some Premium features described in the App are
-          coming soon and are not available to beta testers yet.
+          keep a grocery list in sync, and scan products while you shop. You can belong to more than
+          one household and switch between them. You can also continue as a guest before creating a
+          full account. Premium features such as AI meal import, Automatic theme, automatic widget
+          appearance, and an interactive groceries widget are available in the App.
         </p>
         <p>
           If you have questions about this policy, contact us at{' '}
@@ -36,13 +37,14 @@ export function Privacy() {
             household members can find and invite you.
           </li>
           <li>
-            <strong>Household and planning data</strong> — family membership and roles, meals you
-            save (including ingredients, recipes, cook time, servings, categories, food types,
-            kitchens, and optional source notes or links), shared meal links you create, weekly
-            meal plans (including private meals visible only to you in the App, and one-off titles
-            such as takeout), grocery checklist state, extra grocery items you add, and related
-            settings (such as household size, which meal slots you plan, and whether you fully
-            share meal edits with your household).
+            <strong>Household and planning data</strong> — family memberships and roles (including
+            when you belong to more than one household), meals you save (including ingredients,
+            recipes, cook time, servings, categories, food types, kitchens, and optional source
+            notes or links), shared meal links you create, weekly meal plans (including private
+            meals visible only to you in the App, and one-off titles such as takeout), grocery
+            checklist state, extra grocery items you add, and related settings (such as household
+            size, which meal slots you plan, and whether you fully share meal edits with a
+            household).
           </li>
           <li>
             <strong>Feature requests</strong> — feedback you submit through the in-app feature
@@ -59,8 +61,8 @@ export function Privacy() {
             token so we can deliver alerts such as family invites on that device.
           </li>
           <li>
-            <strong>Appearance preferences</strong> — Light or Dark theme choices stored for your
-            account or device so the App looks the way you set it.
+            <strong>Appearance preferences</strong> — Light, Dark, or Automatic theme choices
+            stored for your account or device so the App and widgets look the way you set them.
           </li>
           <li>
             <strong>Usage analytics</strong> — product events that describe how the App is used
@@ -79,10 +81,10 @@ export function Privacy() {
         </ul>
       </Section>
 
-      <Section title="Coming soon (Premium)">
+      <Section title="Premium features">
         <p>
-          The following features are planned as {APP_NAME} Premium and are not available to
-          testers yet. When they ship, they may involve additional processing:
+          The following {APP_NAME} Premium features are available in the App and may involve
+          additional processing:
         </p>
         <ul>
           <li>
@@ -121,9 +123,7 @@ export function Privacy() {
           <li>Send optional push notifications such as family invite alerts</li>
           <li>Understand how the App is used so we can fix problems and improve it</li>
           <li>Respond to support requests</li>
-          <li>
-            When Premium becomes available, provide those features and manage subscriptions
-          </li>
+          <li>Provide Premium features and manage subscriptions</li>
           <li>
             Comply with applicable law and enforce our{' '}
             <Link to="/user-agreement">User Agreement</Link>
@@ -153,10 +153,9 @@ export function Privacy() {
           or Firebase Cloud Messaging on Android).
         </p>
         <p>
-          When Premium AI import ships, recipe content you submit for import may be processed by
-          our Cloudflare Worker and AI model providers solely to produce a draft meal. When
-          Premium purchases ship, entitlement status is handled with RevenueCat and the Apple or
-          Google app stores.
+          Recipe content you submit for Premium AI import may be processed by our Cloudflare
+          Worker and AI model providers solely to produce a draft meal. Premium entitlement status
+          is handled with RevenueCat and the Apple or Google app stores.
         </p>
         <p>
           Some preferences, session state, and widget content may also be stored locally on your
@@ -168,16 +167,17 @@ export function Privacy() {
       <Section title="Sharing">
         <p>
           Household members you invite (or who invite you) can see shared family content such as
-          meals, plans, grocery items, and member profiles within that household. Private plan
-          entries are stored with household data so they can sync, but the App only shows them to
-          the person who planned them. People who receive a meal share link can see that meal’s
-          details in order to add it to their own library.
+          meals, plans, grocery items, and member profiles within that household. If you belong to
+          more than one household, members of one household do not see content from another unless
+          you share it with them. Private plan entries are stored with household data so they can
+          sync, but the App only shows them to the person who planned them. People who receive a
+          meal share link can see that meal’s details in order to add it to their own library.
         </p>
         <p>
           We do not sell your personal information. We may share data with service providers that
           help us run the App (such as Firebase, PostHog, Open Food Facts for barcode lookups,
-          Expo/platform push services, and — when Premium ships — RevenueCat and AI import
-          providers), when required by law, or to protect the rights and safety of users.
+          Expo/platform push services, RevenueCat, and AI import providers), when required by law,
+          or to protect the rights and safety of users.
         </p>
       </Section>
 
@@ -185,8 +185,9 @@ export function Privacy() {
         <ul>
           <li>You can update your display name and username in Account settings.</li>
           <li>
-            You can leave a household, remove members (if you are an admin), or delete meal and
-            plan content you control according to your role in the App.
+            You can join or leave households, switch between families you belong to, remove members
+            (if you are an admin), or delete meal and plan content you control according to your
+            role in the App.
           </li>
           <li>
             You can decline camera permission. Barcode scanning will not work without it; the rest
@@ -197,8 +198,8 @@ export function Privacy() {
             alerts.
           </li>
           <li>
-            You can choose Light or Dark appearance without enabling Automatic theme (coming
-            soon).
+            You can choose Light or Dark appearance without enabling Automatic theme or sharing
+            location.
           </li>
           <li>
             You can delete your account from Account settings in the App. Deleting your account
