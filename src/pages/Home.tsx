@@ -93,7 +93,7 @@ const features: { icon: FeatureIcon; title: string; body: string }[] = [
   {
     icon: 'theme',
     title: 'Light and dark',
-    body: 'Pick Light or Dark in Settings so the app matches how you like to cook — day or night.',
+    body: 'Choose Light or Dark in Settings for the app itself — day or night, whichever feels right while you cook.',
   },
 ];
 
@@ -110,8 +110,8 @@ const premiumFeatures: { icon: FeatureIcon; title: string; body: string }[] = [
   },
   {
     icon: 'auto',
-    title: 'Automatic widget look',
-    body: 'Let Today’s Plan and Plan Overview follow Automatic or Dark appearance on the home screen.',
+    title: 'Widget customisation',
+    body: 'Set home-screen widgets to Dark or Automatic appearance, so they match night cooking or follow the day.',
   },
   {
     icon: 'grocery-widget',

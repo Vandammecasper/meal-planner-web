@@ -99,9 +99,9 @@ export function Privacy() {
             without sharing location.
           </li>
           <li>
-            <strong>Interactive groceries widget and automatic widget appearance</strong> — widget
-            content and appearance preferences synced for the home screen, including Dark or
-            Automatic looks when unlocked.
+            <strong>Interactive groceries widget and widget customisation</strong> — widget content
+            and appearance preferences synced for the home screen, including Dark or Automatic
+            looks when unlocked.
           </li>
           <li>
             <strong>Purchases</strong> — if you subscribe, purchase and entitlement status are
