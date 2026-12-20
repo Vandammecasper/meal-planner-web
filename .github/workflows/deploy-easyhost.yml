@@ -34,16 +34,25 @@ jobs:
         run: npm run build
 
       - name: Upload to Easyhost
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.EASYHOST_FTP_SERVER }}
-          username: ${{ secrets.EASYHOST_FTP_USERNAME }}
-          password: ${{ secrets.EASYHOST_FTP_PASSWORD }}
-          # Extra Easyhost FTP accounts use plain FTP on port 21.
-          # Set repository variable EASYHOST_FTP_PROTOCOL to ftps if the server accepts explicit TLS.
-          protocol: ${{ vars.EASYHOST_FTP_PROTOCOL || 'ftp' }}
-          port: ${{ vars.EASYHOST_FTP_PORT || 21 }}
-          local-dir: ./dist/
-          # Document root of wedine.wemakeapps.be. The FTP account must open at the site root (/), not inside /www.
-          server-dir: /subsites/wedine.wemakeapps.be/
-          log-level: minimal
+        env:
+          FTP_SERVER: ${{ secrets.EASYHOST_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.EASYHOST_FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.EASYHOST_FTP_PASSWORD }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lftp
+          # Easyhost answers on port 21, then drops the separate data connection
+          # that the FTP action opens. lftp reuses the control host for passive mode.
+          lftp --env-password -u "$FTP_USERNAME" "ftp://${FTP_SERVER}" <<'EOF'
+          set cmd:fail-exit yes
+          set ftp:passive-mode true
+          set ftp:prefer-epsv false
+          set ftp:fix-pasv-address true
+          set ftp:ssl-allow true
+          set ssl:verify-certificate no
+          set net:timeout 30
+          set net:max-retries 2
+          set net:reconnect-interval-base 5
+          mirror --reverse --delete --verbose ./dist /subsites/wedine.wemakeapps.be
+          bye
+          EOF
