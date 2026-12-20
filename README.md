@@ -51,4 +51,4 @@ A push to `main` runs [`.github/workflows/deploy-easyhost.yml`](.github/workflow
 | `EASYHOST_FTP_USERNAME` | FTP username |
 | `EASYHOST_FTP_PASSWORD` | FTP password |
 
-The workflow uses FTP on port 21, which is what an extra Easyhost FTP account accepts. To try explicit TLS, add the repository variable `EASYHOST_FTP_PROTOCOL` with value `ftps`. Use **Actions → Deploy to Easyhost → Run workflow** to upload again without a new commit.
+The upload uses FTP on port 21, which is what an extra Easyhost FTP account accepts. Use **Actions → Deploy to Easyhost → Run workflow** to upload again without a new commit.
