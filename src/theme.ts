@@ -44,7 +44,7 @@ export const Radius = {
   pill: 999,
 } as const;
 
-export const SUPPORT_EMAIL = 'caspervandamme03@gmail.com';
+export const SUPPORT_EMAIL = 'support.wedine@wemakeapps.be';
 export const APP_NAME = 'WeDine';
 export const LAST_UPDATED = 'December 15, 2026';
 export const TESTFLIGHT_URL = 'https://testflight.apple.com/join/fDd2Ckyz';
