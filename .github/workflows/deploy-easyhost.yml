@@ -1,0 +1,50 @@
+name: Deploy to Easyhost
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-easyhost
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build and upload
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload to Easyhost
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.EASYHOST_FTP_SERVER }}
+          username: ${{ secrets.EASYHOST_FTP_USERNAME }}
+          password: ${{ secrets.EASYHOST_FTP_PASSWORD }}
+          # Extra Easyhost FTP accounts use plain FTP on port 21.
+          # Set repository variable EASYHOST_FTP_PROTOCOL to ftps if the server accepts explicit TLS.
+          protocol: ${{ vars.EASYHOST_FTP_PROTOCOL || 'ftp' }}
+          port: ${{ vars.EASYHOST_FTP_PORT || 21 }}
+          local-dir: ./dist/
+          # ./ when the FTP account opens in the site web root.
+          # Otherwise set secret EASYHOST_SERVER_DIR to www/ or public_html/ (trailing slash).
+          server-dir: ${{ secrets.EASYHOST_SERVER_DIR || './' }}
+          log-level: minimal
