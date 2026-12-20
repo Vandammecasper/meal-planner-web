@@ -44,7 +44,6 @@ jobs:
           protocol: ${{ vars.EASYHOST_FTP_PROTOCOL || 'ftp' }}
           port: ${{ vars.EASYHOST_FTP_PORT || 21 }}
           local-dir: ./dist/
-          # ./ when the FTP account opens in the site web root.
-          # Otherwise set secret EASYHOST_SERVER_DIR to www/ or public_html/ (trailing slash).
-          server-dir: ${{ secrets.EASYHOST_SERVER_DIR || './' }}
+          # Document root of wedine.wemakeapps.be. The FTP account must open at the site root (/), not inside /www.
+          server-dir: /subsites/wedine.wemakeapps.be/
           log-level: minimal
