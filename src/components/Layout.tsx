@@ -34,6 +34,7 @@ export function Layout() {
           </NavLink>
           <nav className="layout__nav" aria-label="Site">
             <NavLink
+            id="support"
               to="/support"
               aria-label="Support"
               title="Support"
