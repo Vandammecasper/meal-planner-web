@@ -1,5 +1,5 @@
 const CONSENT_KEY = 'wedine-cookie-consent';
-export const GTM_ID = 'GTM-NWZGMKWH';
+export const GTM_ID = 'GTM-5WDN3PNH';
 
 export type CookieConsent = 'accepted' | 'rejected';
 
