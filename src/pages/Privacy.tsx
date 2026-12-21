@@ -181,6 +181,15 @@ export function Privacy() {
         </p>
       </Section>
 
+      <Section title="This website">
+        <p>
+          This marketing website may use Google Tag Manager and Google Analytics to measure visits
+          and how pages are used. Those tools set cookies only after you accept analytics in the
+          cookie banner. You can change your choice anytime via Cookie settings in the footer. We
+          do not load these scripts if you reject analytics cookies.
+        </p>
+      </Section>
+
       <Section title="Your choices">
         <ul>
           <li>You can update your display name and username in Account settings.</li>
@@ -205,6 +214,10 @@ export function Privacy() {
             You can delete your account from Account settings in the App. Deleting your account
             removes your authentication record and associated profile data we control. Shared
             household content created by others may remain for remaining members.
+          </li>
+          <li>
+            On this website, you can accept or reject analytics cookies in the banner, or reopen
+            Cookie settings from the footer.
           </li>
           <li>
             You can email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> for privacy

@@ -149,15 +149,25 @@
   margin-top: 12px;
 }
 
-.layout__footer-links a {
+.layout__footer-links a,
+.layout__footer-cookie {
   color: var(--color-on-deep-fir-muted);
   font-size: 0.875rem;
   text-decoration: none;
   font-weight: 600;
 }
 
+.layout__footer-cookie {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+}
+
 .layout__footer-links a:hover,
-.layout__footer-links a.active {
+.layout__footer-links a.active,
+.layout__footer-cookie:hover {
   color: var(--brand-sulu);
 }
 

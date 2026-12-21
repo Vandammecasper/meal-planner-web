@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { APP_NAME } from '../theme';
+import { CookieBanner } from './CookieBanner';
 import './Layout.css';
 
 function SupportIcon() {
@@ -13,6 +15,8 @@ function SupportIcon() {
 }
 
 export function Layout() {
+  const [cookieReopenSignal, setCookieReopenSignal] = useState(0);
+
   return (
     <div className="layout">
       <header className="layout__header">
@@ -60,9 +64,19 @@ export function Layout() {
             <NavLink to="/privacy">Privacy</NavLink>
             <NavLink to="/support">Support</NavLink>
             <NavLink to="/user-agreement">User Agreement</NavLink>
+            <button
+              id="footer-cookie-settings"
+              type="button"
+              className="layout__footer-cookie"
+              onClick={() => setCookieReopenSignal((n) => n + 1)}
+            >
+              Cookie settings
+            </button>
           </nav>
         </div>
       </footer>
+
+      <CookieBanner reopenSignal={cookieReopenSignal} />
     </div>
   );
 }
