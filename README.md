@@ -36,7 +36,7 @@ npm run build
 npm run preview
 ```
 
-Static output is in `dist/`. `vercel.json` and `public/_redirects` keep client-side routes working on Vercel and Netlify. `public/.htaccess` does the same on Easyhost (Apache).
+Static output is in `dist/`. `public/.htaccess` keeps client-side routes working on Easyhost (Apache). `public/_redirects` does the same if you deploy to Netlify.
 
 ## Deploy to Easyhost
 
