@@ -23,10 +23,10 @@ export function Support() {
           </a>
         </p>
         <div className="support__actions">
-          <a className="support__button support__button--primary" href={supportMailto}>
+          <a id="support-email" className="support__button support__button--primary" href={supportMailto}>
             Email support
           </a>
-          <a className="support__button" href={bugMailto}>
+          <a id="support-report-bug" className="support__button" href={bugMailto}>
             Report a bug
           </a>
         </div>

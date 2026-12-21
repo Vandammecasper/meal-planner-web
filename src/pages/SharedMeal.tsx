@@ -80,13 +80,18 @@ export function SharedMeal() {
           : `We are trying to open this meal in ${APP_NAME}. If nothing happens, use the button below.`}
       </p>
       <div className="shared-meal__actions">
-        <button type="button" className="shared-meal__primary" onClick={openApp}>
+        <button
+          id="shared-meal-open-app"
+          type="button"
+          className="shared-meal__primary"
+          onClick={openApp}
+        >
           Open in {APP_NAME}
         </button>
-        <a className="shared-meal__secondary" href={TESTFLIGHT_URL}>
+        <a id="shared-meal-ios" className="shared-meal__secondary" href={TESTFLIGHT_URL}>
           Get the iOS beta
         </a>
-        <Link className="shared-meal__secondary" to="/#get-app">
+        <Link id="shared-meal-app-info" className="shared-meal__secondary" to="/#get-app">
           App info on this site
         </Link>
       </div>

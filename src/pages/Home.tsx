@@ -471,6 +471,7 @@ function GetTheApp() {
       </p>
       <div className="home__store">
         <a
+          id="store-ios"
           className="home__store-btn home__store-btn--apple"
           href={TESTFLIGHT_URL}
           target="_blank"
@@ -485,6 +486,7 @@ function GetTheApp() {
           </span>
         </a>
         <button
+          id="store-android"
           type="button"
           className={`home__store-btn home__store-btn--android${androidOpen ? ' home__store-btn--android-open' : ''}`}
           aria-expanded={androidOpen}
@@ -547,7 +549,7 @@ function GetTheApp() {
                 This is the account in the Play Store app (often under Settings → Account), which
                 may differ from the email you use in {APP_NAME}.
               </p>
-              <button className="home__android-submit" type="submit">
+              <button id="android-email" className="home__android-submit" type="submit">
                 Email my request
               </button>
             </>
@@ -678,7 +680,7 @@ export function Home() {
           {APP_NAME} is in testing on iPhone, iPad, and Android. Join through TestFlight, or request
           Play Store access with the Google account on your phone.
         </p>
-        <a className="home__cta-button" href="#get-the-app">
+        <a id="get-app" className="home__cta-button" href="#get-the-app">
           Get the app
         </a>
       </section>

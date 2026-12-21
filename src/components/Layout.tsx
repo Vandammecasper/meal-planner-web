@@ -54,7 +54,9 @@ export function Layout() {
             Plan once. Enjoy all week. · © {new Date().getFullYear()}
           </p>
           <nav className="layout__footer-links" aria-label="Footer">
-            <a href="/#get-the-app">Get the app</a>
+            <a id="footer-get-app" href="/#get-the-app">
+              Get the app
+            </a>
             <NavLink to="/privacy">Privacy</NavLink>
             <NavLink to="/support">Support</NavLink>
             <NavLink to="/user-agreement">User Agreement</NavLink>
