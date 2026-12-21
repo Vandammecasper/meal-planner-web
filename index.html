@@ -2,6 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Prefer the Apache 301 in public/.htaccess; this catches hosts that ignore it.
+      if (location.hostname === 'wedine.wemakeapps.be') {
+        location.replace(
+          'https://www.wedine.wemakeapps.be' +
+            location.pathname +
+            location.search +
+            location.hash,
+        );
+      }
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/logo.png" />
@@ -10,6 +21,7 @@
       name="description"
       content="WeDine — plan once, enjoy all week. Plan your meals, keep a meal library, shop from a matching grocery list, join multiple families, and cook without deciding every night."
     />
+    <link rel="canonical" href="https://www.wedine.wemakeapps.be/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,14 +29,13 @@
       rel="stylesheet"
     />
     <title>WeDine</title>
-
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NWZGMKWH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
   </head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NWZGMKWH"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

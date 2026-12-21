@@ -7,6 +7,10 @@ Options -Indexes
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # One canonical host so analytics (GTM/GA) does not split www vs apex.
+  RewriteCond %{HTTP_HOST} ^wedine\.wemakeapps\.be$ [NC]
+  RewriteRule ^(.*)$ https://www.wedine.wemakeapps.be/$1 [R=301,L]
+
   RewriteRule ^\.well-known/ - [L]
 
   RewriteCond %{REQUEST_FILENAME} -f [OR]

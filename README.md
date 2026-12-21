@@ -43,7 +43,8 @@ Static output is in `dist/`. `public/.htaccess` keeps client-side routes working
 A push to `main` runs [`.github/workflows/deploy-easyhost.yml`](.github/workflows/deploy-easyhost.yml): it builds the site and uploads `dist/` over FTP. Easyhost does not pull the Git repository itself.
 
 1. In the Easyhost control panel, create an FTP user with read and write access. Set its home directory to **site root `/`**, so it can reach the subsite. The workflow uploads into `/subsites/wedine.wemakeapps.be/`, the document root of `wedine.wemakeapps.be`.
-2. On GitHub, open **Settings → Secrets and variables → Actions** and add these repository secrets:
+2. On the WeDine subsite, keep **both** `wedine.wemakeapps.be` and `www.wedine.wemakeapps.be` **Actief**. The site’s `.htaccess` 301-redirects the apex host to `https://www.wedine.wemakeapps.be/…` so analytics sees one hostname.
+3. On GitHub, open **Settings → Secrets and variables → Actions** and add these repository secrets:
 
 | Secret | Value |
 |---|---|
